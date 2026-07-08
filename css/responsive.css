@@ -1,0 +1,259 @@
+/* ============================================================
+   CARDCRAFT — RESPONSIVE
+   Breakpoints: 1200px, 1024px, 768px, 480px
+   ============================================================ */
+
+/* ── 1200px: Narrow desktop ── */
+@media (max-width: 1200px) {
+  :root {
+    --sidebar-width: 340px;
+  }
+
+  .templates-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .container {
+    padding: 0 var(--space-6);
+  }
+}
+
+/* ── 1024px: Tablet landscape ── */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 100%;
+  }
+
+  .editor-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .editor-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .preview-column {
+    order: -1;
+  }
+
+  .preview-wrapper {
+    max-width: 560px;
+  }
+
+  .templates-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero-headline {
+    font-size: var(--text-5xl);
+  }
+
+  .section-title {
+    font-size: var(--text-3xl);
+  }
+
+  .hero-stats {
+    gap: var(--space-8);
+  }
+}
+
+/* ── 768px: Tablet portrait ── */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-5);
+  }
+
+  .navbar-inner {
+    padding: 0 var(--space-5);
+  }
+
+  .hero-section {
+    padding: calc(var(--nav-height) + var(--space-12)) 0 var(--space-12);
+  }
+
+  .hero-headline {
+    font-size: var(--text-4xl);
+  }
+
+  .hero-description {
+    font-size: var(--text-base);
+  }
+
+  .hero-stats {
+    gap: var(--space-6);
+  }
+
+  .hero-stat-number {
+    font-size: var(--text-2xl);
+  }
+
+  .templates-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .export-actions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .export-btn {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .editor-tabs {
+    gap: 1px;
+  }
+
+  .tab-btn {
+    font-size: var(--text-xs);
+    padding: var(--space-2) var(--space-2);
+  }
+
+  .tab-btn span.tab-label {
+    display: none;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-4);
+  }
+
+  .footer-links {
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .preview-panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .section-title {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* ── 480px: Mobile ── */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+
+  .navbar-inner {
+    padding: 0 var(--space-4);
+  }
+
+  .hero-headline {
+    font-size: var(--text-3xl);
+  }
+
+  .templates-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+
+  .hero-stats {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .navbar-badge {
+    display: none;
+  }
+
+  .tab-content {
+    padding: var(--space-4);
+  }
+
+  .upload-zone {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .toast-container {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+
+  .toast {
+    max-width: 100%;
+  }
+
+  .section-label::before,
+  .section-label::after {
+    width: 16px;
+  }
+}
+
+/* ── Touch devices ── */
+@media (hover: none) and (pointer: coarse) {
+  .template-card .template-card-name {
+    transform: translateY(0);
+    background: rgba(0,0,0,0.5);
+  }
+
+  .hover-lift:active {
+    transform: translateY(-2px);
+  }
+
+  .btn:active {
+    opacity: 0.85;
+  }
+
+  .upload-zone {
+    cursor: default;
+  }
+}
+
+/* ── High DPI / Retina ── */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .preview-card-container {
+    /* Ensure crisp rendering */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* ── Print ── */
+@media print {
+  .navbar,
+  .hero-section,
+  .editor-layout,
+  .templates-section,
+  .export-section,
+  .footer,
+  .ambient-bg,
+  .toast-container {
+    display: none !important;
+  }
+
+  #card-preview {
+    width: 3.5in !important;
+    height: 2in !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}

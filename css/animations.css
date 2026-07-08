@@ -1,0 +1,274 @@
+/* ============================================================
+   CARDCRAFT — ANIMATIONS
+   Keyframes, micro-interactions, transitions
+   ============================================================ */
+
+/* ── Entrance ── */
+
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down-fade {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Toast ── */
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px) scale(0.94);
+  }
+}
+
+/* ── Glow pulse (upload zone drag-over) ── */
+
+@keyframes glow-pulse {
+  from {
+    box-shadow: 0 0 0 1px var(--color-accent-primary), 0 0 20px var(--color-accent-glow);
+  }
+  to {
+    box-shadow: 0 0 0 1px var(--color-accent-primary), 0 0 50px rgba(139, 116, 255, 0.35);
+  }
+}
+
+/* ── Pulse dot ── */
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.75);
+  }
+}
+
+/* ── Shimmer (loading state) ── */
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Gradient animation (hero bg) ── */
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Card flip (template switch) ── */
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Bounce Y ── */
+
+@keyframes bounce-y {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* ── Orbit float (hero decorative) ── */
+
+@keyframes float-slow {
+  0%   { transform: translateY(0) rotate(0deg); }
+  50%  { transform: translateY(-16px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* ── Spin ── */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Checkmark draw ── */
+
+@keyframes check-draw {
+  from { stroke-dashoffset: 24; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ── Page entrance ── */
+
+.page-enter {
+  animation: slide-up-fade 700ms var(--ease-out) both;
+}
+
+.page-enter-delay-1 { animation-delay: 50ms; }
+.page-enter-delay-2 { animation-delay: 100ms; }
+.page-enter-delay-3 { animation-delay: 150ms; }
+.page-enter-delay-4 { animation-delay: 200ms; }
+.page-enter-delay-5 { animation-delay: 250ms; }
+
+/* ── Hover lift ── */
+
+.hover-lift {
+  transition: transform var(--transition-spring), box-shadow var(--transition-slow);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* ── Gradient border on hover ── */
+
+.gradient-border {
+  position: relative;
+  border-radius: var(--radius-xl);
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-cyan), var(--color-emerald));
+  opacity: 0;
+  z-index: -1;
+  transition: opacity var(--transition-base);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+}
+
+.gradient-border:hover::before {
+  opacity: 0.6;
+}
+
+/* ── Template transition ── */
+
+.template-transitioning {
+  animation: card-reveal 400ms var(--ease-spring) both;
+}
+
+/* ── Preview update flash ── */
+
+.preview-flash {
+  animation: preview-flash 300ms var(--ease-out) both;
+}
+
+@keyframes preview-flash {
+  0%   { opacity: 0.7; transform: scale(0.995); }
+  100% { opacity: 1;   transform: scale(1); }
+}
+
+/* ── Button loading state ── */
+
+.btn-loading {
+  pointer-events: none;
+}
+
+.btn-loading .btn-label {
+  opacity: 0;
+}
+
+/* ── Hero decorative floating card ── */
+
+.hero-float-card {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+/* ── Input focus ring glow ── */
+
+.form-input:focus {
+  animation: input-focus-glow 300ms var(--ease-out) both;
+}
+
+@keyframes input-focus-glow {
+  from {
+    box-shadow: 0 0 0 0 var(--color-accent-subtle);
+  }
+  to {
+    box-shadow: 0 0 0 3px var(--color-accent-subtle);
+  }
+}
+
+/* ── Card preview update ── */
+
+#card-preview.updating {
+  opacity: 0.85;
+  transition: opacity 150ms ease;
+}
+
+#card-preview.updated {
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+/* ── Reduced motion ── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ambient-orb {
+    animation: none !important;
+  }
+}
